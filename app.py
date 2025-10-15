@@ -27,13 +27,13 @@ except ImportError as e:
     print(f"Warning: Gemini insights not available: {e}")
     GEMINI_INSIGHTS_AVAILABLE = False
     
-    # Create dummy functions for when Gemini is not available
+    # Provide a graceful fallback that still allows the UI to function
     class GeminiMolecularInsights:
         def __init__(self, *args, **kwargs):
-            raise ImportError("Gemini insights not available")
+            raise ImportError("Gemini insights not available. Install google-generativeai and set GEMINI_API_KEY.")
     
     def display_gemini_insights(insights_list):
-        st.warning("Gemini AI insights are not available. Please install google-generativeai to enable this feature.")
+        st.warning("Gemini AI insights are not available. Please install google-generativeai and set GEMINI_API_KEY to enable this feature.")
 
 
 # Page configuration
