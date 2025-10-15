@@ -7,6 +7,10 @@ import os
 import streamlit as st
 from typing import Dict, List, Optional
 import json
+from dotenv import load_dotenv
+
+# Load environment variables from a local .env file if present
+load_dotenv()
 
 # Try to import Google Generative AI, but handle gracefully if not available
 try:
@@ -37,13 +41,17 @@ class GeminiMolecularInsights:
         elif hasattr(st, "secrets") and "gemini_api_key" in st.secrets:
             self.api_key = st.secrets["gemini_api_key"]
         else:
-            # Use a placeholder for demo purposes
-            self.api_key = "demo_key"
-            print("Warning: No Gemini API key found. Using demo mode.")
+            # No API key configured; surface a clear error so the UI can guide the user
+            raise ValueError(
+                "GEMINI_API_KEY not set. Add it to your .env or Streamlit secrets."
+            )
         
         # Configure Gemini
         genai.configure(api_key=self.api_key)
-        self.model = genai.GenerativeModel('gemini-pro')
+
+        # Allow overriding model via env; default to a widely available model
+        model_name = os.environ.get("GEMINI_MODEL", "gemini-1.5-flash")
+        self.model = genai.GenerativeModel(model_name)
     
     def generate_molecular_insights(self, smiles: str, protein_target: str = "Unknown", 
                                   binding_pkd: float = 0.0, phase1_score: float = 0.0,

@@ -20,7 +20,8 @@ pathlib2>=2.3.0
 typing-extensions>=4.0.0
 
 # AI Integration (Optional)
-google-generativeai>=0.3.0
+# Bump to support gemini-1.5 models
+google-generativeai>=0.8.0
 python-dotenv>=1.0.0
 
 # Optional: For better performance
